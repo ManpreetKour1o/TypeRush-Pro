@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TypeRush Pro | Master Code. Master Speed.</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Mouse Glow -->
+    <div id="cursor-glow"></div>
+
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="gradient"></div>
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+        <canvas id="particles"></canvas>
+    </div>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">
+            ⌨️ TypeRush <span>Pro</span>
+        </div>
+
+        <div class="nav-right">
+
+            <button id="themeBtn">
+                Theme
+            </button>
+
+            <button id="fullscreenBtn">
+                Fullscreen
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <h1>
+            Master Code.<br>
+            Master Speed.
+        </h1>
+
+        <p>
+            A premium typing experience designed for developers.
+            Improve your speed, accuracy, and focus with beautiful
+            animations and real-time analytics.
+        </p>
+
+        <button id="startBtn">
+            Start Challenge
+        </button>
+
+    </section>
+
+    <!-- Dashboard -->
+
+    <section class="dashboard">
+
+        <!-- Left -->
+
+        <div class="left-panel glass">
+
+            <div class="stats">
+
+                <div class="card">
+                    <h2 id="wpm">0</h2>
+                    <span>WPM</span>
+                </div>
+
+                <div class="card">
+                    <h2 id="accuracy">100%</h2>
+                    <span>Accuracy</span>
+                </div>
+
+                <div class="card">
+                    <h2 id="mistakes">0</h2>
+                    <span>Mistakes</span>
+                </div>
+
+                <div class="card">
+                    <h2 id="combo">0x</h2>
+                    <span>Combo</span>
+                </div>
+
+            </div>
+
+            <!-- Timer -->
+
+            <div class="timer-box">
+
+                <svg width="170" height="170">
+
+                    <circle
+                        cx="85"
+                        cy="85"
+                        r="72"
+                        class="bg-circle">
+                    </circle>
+
+                    <circle
+                        cx="85"
+                        cy="85"
+                        r="72"
+                        id="progressCircle">
+                    </circle>
+
+                </svg>
+
+                <div class="time">
+
+                    <h2 id="timer">
+                        60
+                    </h2>
+
+                    <span>SECONDS</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right -->
+
+        <div class="right-panel glass">
+
+            <div class="mode-bar">
+
+                <button class="mode active">
+                    Developer
+                </button>
+
+                <button class="mode">
+                    Quotes
+                </button>
+
+                <button class="mode">
+                    Words
+                </button>
+
+                <button class="mode">
+                    Hacker
+                </button>
+
+            </div>
+
+            <!-- Typing Area -->
+
+            <div id="textDisplay">
+
+                Press
+                <strong>Start Challenge</strong>
+                to begin...
+
+            </div>
+
+            <textarea
+
+                id="input"
+
+                placeholder="Start typing here..."
+
+                autocomplete="off"
+
+                spellcheck="false">
+
+            </textarea>
+
+            <!-- Progress -->
+
+            <div class="progress">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+            <!-- Live Stats -->
+
+            <div class="live-stats">
+
+                <div>
+
+                    Characters
+
+                    <strong id="characters">
+                        0
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    Score
+
+                    <strong id="score">
+                        0
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    Level
+
+                    <strong id="level">
+                        1
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    XP
+
+                    <strong id="xp">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Keyboard -->
+
+    <section class="keyboard glass">
+
+        <h2>
+
+            Virtual Keyboard
+
+        </h2>
+
+        <div id="keyboard">
+
+        </div>
+
+    </section>
+
+    <!-- Achievement Popup -->
+
+    <div id="achievementPopup">
+
+        🏆 Achievement Unlocked
+
+    </div>
+
+    <!-- Combo Popup -->
+
+    <div id="comboPopup">
+
+        🔥 Combo x5
+
+    </div>
+
+    <!-- Result Modal -->
+
+    <div id="resultModal">
+
+        <div class="result-card">
+
+            <h1>
+
+                Challenge Complete
+
+            </h1>
+
+            <div class="result-grid">
+
+                <div>
+
+                    <h2 id="finalWpm">
+                        0
+                    </h2>
+
+                    <span>WPM</span>
+
+                </div>
+
+                <div>
+
+                    <h2 id="finalAccuracy">
+                        100%
+                    </h2>
+
+                    <span>Accuracy</span>
+
+                </div>
+
+                <div>
+
+                    <h2 id="finalScore">
+                        0
+                    </h2>
+
+                    <span>Score</span>
+
+                </div>
+
+                <div>
+
+                    <h2 id="bestCombo">
+                        0
+                    </h2>
+
+                    <span>Best Combo</span>
+
+                </div>
+
+            </div>
+
+            <button id="restartBtn">
+
+                Play Again
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        Built with ❤️ using HTML, CSS & JavaScript
+
+    </footer>
+
+    <!-- JS -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
